@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100일 체크</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3ef;--ink:#5a4560;--sub:#9a8599;--cell:#ffffff;--line:#f3d3d8;--pink:#ff7fa3;--pinkbg:#ffe0e8;--gold:#ffc94d;--mw:#ffffff;--ear:#ffb6c8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2033;--ink:#f6e8f0;--sub:#b9a3b8;--cell:#382b45;--line:#53405f;--pink:#ff8fb0;--pinkbg:#5b3450;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a2033;--ink:#f6e8f0;--sub:#b9a3b8;--cell:#382b45;--line:#53405f;--pink:#ff8fb0;--pinkbg:#5b3450;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jua","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+h1{font-weight:400;font-size:30px;margin:0 0 8px;text-align:center}
+#goal{width:100%;font:inherit;font-size:18px;text-align:center;color:var(--ink);background:var(--cell);border:2px dashed var(--line);border-radius:14px;padding:10px;margin-bottom:14px}
+#goal:focus{outline:2px solid var(--pink);outline-offset:2px}
+.hero{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px}
+#mas{width:96px;flex:none;transform-origin:50% 100%}
+#mas.hop{animation:hop .5s ease-out}
+.bub{position:relative;flex:1;background:var(--cell);border:2px solid var(--line);border-radius:16px;padding:12px 14px;line-height:1.4;margin-bottom:26px}
+.bub::before{content:"";position:absolute;left:-9px;bottom:14px;width:14px;height:14px;background:var(--cell);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.stats{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;text-align:center;background:var(--cell);border:2px solid var(--line);border-radius:14px;padding:8px 4px}
+.stat b{display:block;font-weight:400;font-size:26px;color:var(--pink)}
+.stat span{font-size:12px;color:var(--sub)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:6px;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.d{aspect-ratio:1;border:2px solid var(--line);background:var(--cell);border-radius:50%;color:var(--sub);font:inherit;font-size:11px;cursor:pointer;padding:0;position:relative}
+.d:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.d.ms{border-color:var(--gold);border-style:dashed}
+.d.ms::before{content:"★";position:absolute;top:-7px;right:-4px;font-size:11px;color:var(--gold)}
+.d.on{background:var(--pinkbg);border-color:var(--pink)}
+.d.on span{opacity:0}
+.d.on::after{content:"";position:absolute;inset:12%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='13' cy='10' rx='4' ry='9' fill='%23fff' stroke='%23ff7fa3' stroke-width='2'/%3E%3Cellipse cx='27' cy='10' rx='4' ry='9' fill='%23fff' stroke='%23ff7fa3' stroke-width='2'/%3E%3Ccircle cx='20' cy='25' r='13' fill='%23fff' stroke='%23ff7fa3' stroke-width='2'/%3E%3Ccircle cx='15' cy='24' r='1.8' fill='%235a4560'/%3E%3Ccircle cx='25' cy='24' r='1.8' fill='%235a4560'/%3E%3Cellipse cx='11' cy='29' rx='3' ry='2' fill='%23ffb6c8'/%3E%3Cellipse cx='29' cy='29' rx='3' ry='2' fill='%23ffb6c8'/%3E%3C/svg%3E") center/contain no-repeat;animation:pop .22s ease-out}
+.d.today{box-shadow:0 0 0 3px var(--ink)}
+@keyframes pop{from{transform:scale(1.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-16px) rotate(-4deg)}70%{transform:translateY(0) rotate(3deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.d.on::after,#mas.hop{animation:none}.bar i{transition:none}}
+.foot{margin-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}
+button.link{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>100일 체크</h1>
+<input id="goal" maxlength="40" placeholder="100일 동안 할 일을 적어보세요" aria-label="목표">
+<div class="hero">
+<svg id="mas" viewBox="0 0 120 130" role="img" aria-label="토끼 캐릭터 동글이">
+<g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">
+<ellipse cx="38" cy="30" rx="12" ry="28" fill="var(--mw)" transform="rotate(-8 38 30)"/>
+<ellipse cx="82" cy="30" rx="12" ry="28" fill="var(--mw)" transform="rotate(8 82 30)"/>
+<ellipse cx="60" cy="88" rx="44" ry="36" fill="var(--mw)"/>
+</g>
+<ellipse cx="38" cy="32" rx="5" ry="18" fill="var(--ear)" transform="rotate(-8 38 32)"/>
+<ellipse cx="82" cy="32" rx="5" ry="18" fill="var(--ear)" transform="rotate(8 82 32)"/>
+<circle cx="45" cy="84" r="4.5" fill="var(--ink)"/><circle cx="75" cy="84" r="4.5" fill="var(--ink)"/>
+<ellipse cx="33" cy="96" rx="8" ry="5" fill="var(--ear)"/><ellipse cx="87" cy="96" rx="8" ry="5" fill="var(--ear)"/>
+<path d="M54 94 q6 7 12 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="bub" id="say" aria-live="polite"></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="cnt">0</b><span>완료한 날</span></div>
+<div class="stat"><b id="streak">0</b><span>연속 일수</span></div>
+<div class="stat"><b id="left">100</b><span>남은 날</span></div>
+</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="grid" id="grid"></div>
+<div class="foot"><span id="start"></span><span id="rw"><button class="link" id="reset">처음부터 다시</button></span></div>
+</main>
+<script>
+(function(){
+var KEY="d100";
+var s={goal:"",start:null,days:[]};
+try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p&&Array.isArray(p.days))s=p}}catch(e){}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+if(!s.start)s.start=today();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function dayNo(){var a=new Date(s.start+"T00:00:00"),b=new Date(today()+"T00:00:00");return Math.round((b-a)/864e5)+1}
+var MS={10:"10일 달성! 벌써 열 칸이나 채웠어!",25:"25일! 4분의 1이나 왔어, 대단해!",50:"50일! 반이나 왔어! 같이 끝까지 가자!",75:"75일! 이제 정말 얼마 안 남았어!",100:"100일 완주!! 네가 해냈어! 최고야!"};
+var CH=["잘했어! 오늘도 한 칸!","와, 멋지다!","하나 더 채웠네, 최고야!","오늘도 해냈구나!","짝짝짝! 대단해!","쑥쑥 자라고 있어!"];
+var HI=["오늘부터 시작해볼까? 같이 100일 가자!","첫 칸을 눌러줘!"];
+var say=document.getElementById("say"),mas=document.getElementById("mas");
+function talk(t){say.textContent=t}
+function hop(){mas.classList.remove("hop");void mas.getBoundingClientRect();mas.classList.add("hop")}
+var g=document.getElementById("grid"),btns=[];
+for(var i=1;i<=100;i++){(function(n){var b=document.createElement("button");b.className="d"+(MS[n]?" ms":"");b.type="button";b.setAttribute("aria-label",n+"일차");b.innerHTML="<span>"+n+"</span>";
+b.onclick=function(){var k=s.days.indexOf(n);
+if(k>-1){s.days.splice(k,1);talk("앗, 취소했어. 다시 눌러서 채워도 돼!")}
+else{s.days.push(n);talk(MS[n]||CH[Math.floor(Math.random()*CH.length)]);hop()}
+save();render()};g.appendChild(b);btns.push(b)})(i)}
+var goal=document.getElementById("goal");goal.value=s.goal||"";
+goal.oninput=function(){s.goal=goal.value;save()};
+function render(){
+var set={};s.days.forEach(function(n){set[n]=1});var t=dayNo();
+btns.forEach(function(b,i){var n=i+1;b.classList.toggle("on",!!set[n]);b.classList.toggle("today",n===t);b.setAttribute("aria-pressed",!!set[n])});
+var c=s.days.length,st=0,from=Math.min(Math.max(t,1),100);
+if(!set[from])from--;
+while(from>=1&&set[from]){st++;from--}
+document.getElementById("cnt").textContent=c;
+document.getElementById("streak").textContent=st;
+document.getElementById("left").textContent=100-c;
+document.getElementById("bar").style.width=c+"%";
+document.getElementById("start").textContent="시작일 "+s.start.replace(/-/g,".")+(t>=1&&t<=100?" · 오늘 "+t+"일차":"");
+}
+render();
+talk(s.days.length?"어서 와! 지금까지 "+s.days.length+"일 했어. 오늘도 하나 채워볼까?":HI[0]);
+var rw=document.getElementById("rw");
+rw.addEventListener("click",function(e){
+if(e.target.id==="reset"){rw.innerHTML='모두 지울까요? <button class="link" id="yes">지우기</button><button class="link" id="no">취소</button>'}
+else if(e.target.id==="yes"){s.days=[];s.start=today();save();rw.innerHTML='<button class="link" id="reset">처음부터 다시</button>';render();talk(HI[0])}
+else if(e.target.id==="no"){rw.innerHTML='<button class="link" id="reset">처음부터 다시</button>'}
+});
+})();
+</script>
+</body>
+</html>
